@@ -123,6 +123,46 @@ for `turbulence`. The domain is a doubly periodic unit square. The run stops
 at `time.tlim` or the positive cycle limit `time.nlim`, whichever comes
 first. The output and checkpoint paths are relative to the working directory.
 
+## Restart a coarsened 2D AthenaK run
+
+For a 2D isothermal run on the periodic unit square $[-0.5,0.5)^2$, you
+can start from the coarse snapshot alone. Run the example from the repository
+root in the Python environment from the install steps above.
+
+1. Compare [inputs/turbulence.toml](inputs/turbulence.toml) with the original
+   AthenaK input. Match the sound speed, viscosity, drag, and all driving
+   settings, including the seed, mode bounds, correlation time, update interval,
+   and original `tdriv_start`. If needed, edit a copy and pass its path as `deck`.
+2. Load the snapshot with your usual AthenaK reader. Supply three $(64,64)$
+   arrays in `[y, x]` order, without ghost cells. Use coarse cell averages of
+   density and momentum densities, $\bar\rho$, $\overline{\rho v_x}$, and
+   $\overline{\rho v_y}$. If you have mass-weighted velocities, multiply them
+   by the coarse density. For volume-weighted velocities, go back to the fine
+   fields and average the products $\rho v_i$ over each coarse cell.
+3. Set `snapshot_time` from the snapshot header at full precision. For a
+   snapshot near $t=21$, the following evolves to absolute time $t=22$.
+
+```python
+from examples.restart_2d import restart
+
+U = restart(rho, mx, my, t0=float(snapshot_time), t_end=22.0,
+            deck="inputs/turbulence.toml")
+rho_final = U[..., 0]
+vx_final = U[..., 1] / rho_final
+vy_final = U[..., 2] / rho_final
+```
+
+The [helper](examples/restart_2d.py) infers the grid from the arrays and
+returns the final conserved state with shape `(64, 64, 3)`. To use a learned
+stress, pass `predict_stress` and `sgs_weights` directly to `restart`.
+
+The helper regenerates the seeded Ornstein–Uhlenbeck sequence and shifts
+the driving clock internally. Leave `tdriv_start` at its original value.
+With the example deck, $t=21$ selects update 2800 (counting from zero).
+Matching the AthenaK driver and settings reproduces the underlying forcing
+pattern. The coarse flow and timestep determine the normalization of each
+kick, so the applied acceleration can differ from the DNS.
+
 ## Use a learned SGS stress
 
 Supply a JAX predictor with `--sgs-model` and its checkpoint with

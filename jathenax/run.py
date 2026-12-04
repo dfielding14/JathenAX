@@ -69,6 +69,25 @@ def evolve_isothermal(U, dx, dy, cs, dfloor, integrator, cfl, tlim, nlim, *,
     return jax.lax.while_loop(keep_going, advance, state)[:4]
 
 
+def prepare_forcing(driving, coords, tlim, dtype):
+    """Build the seeded OU sequence and Fourier basis for the periodic unit square."""
+    x, y = coords
+    dt_update, tdriv_start = driving["dt_update"], driving["tdriv_start"]
+    if not (0 < dt_update < np.inf and isfinite(tdriv_start)):
+        raise ValueError("forcing requires finite tdriv_start and positive finite dt_update")
+    nlow, nhigh = driving["nlow"], driving["nhigh"]
+    kx_bounds = driving["min_kx"], driving["max_kx"]
+    ky_bounds = driving["min_ky"], driving["max_ky"]
+    modes = cartesian_modes(nlow, nhigh, kx_bounds, ky_bounds)
+    updates = int(np.ceil(max(0.0, tlim - tdriv_start) / dt_update)) + 1
+    coefficients = modal_coefficients(
+        modes, (1.0, 1.0), nlow, nhigh, driving["npeak"], driving["sol_fraction"],
+        driving["rseed"], driving["tcorr"], dt_update, updates,
+    )
+    basis = forcing_basis(jnp.asarray(modes), jnp.asarray(x), jnp.asarray(y), (1.0, 1.0))
+    return jnp.asarray(coefficients, dtype=dtype), basis
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("problem", nargs="?", choices=PROBLEMS)
@@ -139,20 +158,11 @@ if __name__ == "__main__":
         # AthenaK turb.cpp starts with unit density and zero momentum.
         driving = settings["turb_driving"]
         dt_update, tdriv_start, dedt = (driving[k] for k in ("dt_update", "tdriv_start", "dedt"))
-        if not (0 < dt_update < np.inf and isfinite(tdriv_start)):
-            parser.error("forcing requires finite tdriv_start and positive finite dt_update")
         U_initial = jnp.zeros((ny, nx, 3)).at[..., 0].set(1.0)
-        nlow, nhigh = driving["nlow"], driving["nhigh"]
-        kx_bounds = driving["min_kx"], driving["max_kx"]
-        ky_bounds = driving["min_ky"], driving["max_ky"]
-        modes = cartesian_modes(nlow, nhigh, kx_bounds, ky_bounds)
-        updates = int(np.ceil(max(0.0, tlim - tdriv_start) / dt_update)) + 1
-        coefficients = modal_coefficients(
-            modes, (1.0, 1.0), nlow, nhigh, driving["npeak"], driving["sol_fraction"],
-            driving["rseed"], driving["tcorr"], dt_update, updates,
-        )
-        basis = forcing_basis(jnp.asarray(modes), jnp.asarray(x), jnp.asarray(y), (1.0, 1.0))
-        forcing = (jnp.asarray(coefficients, dtype=U_initial.dtype), basis)
+        try:
+            forcing = prepare_forcing(driving, (x, y), tlim, U_initial.dtype)
+        except ValueError as error:
+            parser.error(str(error))
     elif problem == "kh":
         U_initial = jnp.asarray(kelvin_helmholtz(x, y))
     else:
