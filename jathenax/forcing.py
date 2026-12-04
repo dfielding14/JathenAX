@@ -124,7 +124,10 @@ def render_force(amplitudes, basis):
 
 def update_force(time, update, raw_force, coefficients, basis, dt_update, tdriv_start):
     """Refresh the cached raw field when the cycle-start time crosses an OU update."""
-    requested = jnp.floor((time - tdriv_start) / dt_update).astype(jnp.int32)
+    # Keep AthenaK's division. XLA can otherwise multiply by the rounded
+    # reciprocal of a static interval and advance one update near a boundary.
+    interval = jax.lax.optimization_barrier(dt_update)
+    requested = jnp.floor((time - tdriv_start) / interval).astype(jnp.int32)
     requested = jnp.where(time >= tdriv_start, requested, -1)
     raw_force = jax.lax.cond(
         requested > update,

@@ -1,0 +1,340 @@
+{
+  "root": "/scratch/dbf233/SGS_SHARE/SGS_share_v1",
+  "inputs": {
+    "run": "ppm4_train100_4096_seed1618_t45",
+    "seed": 1618,
+    "grid": 4096,
+    "nu": 1.5e-06,
+    "nodes": 1,
+    "ranks": 8,
+    "input": "/lustre/orion/ast207/proj-shared/dfielding/SGS/inputs/ppm4_train100_4096_seed1618_t45.athinput",
+    "input_sha256": "75869107123f5e408b6a5debaaa2119d4fc2afcca9310a98828ccc1c241b35ff",
+    "source": null,
+    "start_time": 0.0,
+    "target_time": 45.0,
+    "training_times": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "all_training_times": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "inherited_sources": []
+  },
+  "defaults": {
+    "problem": {
+      "name": "turbulence"
+    },
+    "mesh": {
+      "nx": 256,
+      "ny": 256
+    },
+    "time": {
+      "tlim": 45.0,
+      "nlim": 100000,
+      "integrator": "rk3",
+      "cfl_number": 0.4
+    },
+    "hydro": {
+      "reconstruct": "ppm4",
+      "rsolver": "roe",
+      "iso_sound_speed": 1.0,
+      "dfloor": 1.17549e-38,
+      "viscosity": 1.5e-06,
+      "smagorinsky_cs": 0.0
+    },
+    "hydro_srcterms": {
+      "drag_rate": 0.3333335
+    },
+    "sgs": {
+      "model": "",
+      "weights": ""
+    },
+    "output": {
+      "file": "driven_seed1618.npz"
+    },
+    "turb_driving": {
+      "rseed": 1618,
+      "tcorr": 0.75,
+      "dt_update": 0.0075,
+      "tdriv_start": 0.0,
+      "dedt": 0.03703705,
+      "nlow": 3,
+      "nhigh": 5,
+      "npeak": 4.0,
+      "sol_fraction": 1.0,
+      "min_kx": -5,
+      "max_kx": 5,
+      "min_ky": -5,
+      "max_ky": 5
+    }
+  },
+  "experiment": {
+    "problem": {
+      "name": "turbulence"
+    },
+    "mesh": {
+      "nx": 64,
+      "ny": 64
+    },
+    "time": {
+      "tlim": 22.0,
+      "nlim": 100000,
+      "integrator": "rk3",
+      "cfl_number": 0.4
+    },
+    "hydro": {
+      "reconstruct": "ppm4",
+      "rsolver": "roe",
+      "iso_sound_speed": 1.0,
+      "dfloor": 1.17549e-38,
+      "viscosity": 1.5e-06,
+      "smagorinsky_cs": 0.0
+    },
+    "hydro_srcterms": {
+      "drag_rate": 0.3333335
+    },
+    "sgs": {
+      "model": "",
+      "weights": ""
+    },
+    "output": {
+      "file": "runs/seed1618_restart64.npz"
+    },
+    "turb_driving": {
+      "rseed": 1618,
+      "tcorr": 0.75,
+      "dt_update": 0.0075,
+      "tdriv_start": 0.0,
+      "dedt": 0.03703705,
+      "nlow": 3,
+      "nhigh": 5,
+      "npeak": 4,
+      "sol_fraction": 1.0,
+      "min_kx": -5,
+      "max_kx": 5,
+      "min_ky": -5,
+      "max_ky": 5
+    }
+  },
+  "original": {
+    "job": {
+      "basename": "ppm4_train100_4096_seed1618_t45"
+    },
+    "mesh": {
+      "nghost": "3",
+      "nx1": "4096",
+      "nx2": "4096",
+      "nx3": "1",
+      "x1min": "-0.5",
+      "x1max": "0.5",
+      "x2min": "-0.5",
+      "x2max": "0.5",
+      "x3min": "-0.5",
+      "x3max": "0.5",
+      "ix1_bc": "periodic",
+      "ox1_bc": "periodic",
+      "ix2_bc": "periodic",
+      "ox2_bc": "periodic",
+      "ix3_bc": "periodic",
+      "ox3_bc": "periodic"
+    },
+    "meshblock": {
+      "nx1": "256",
+      "nx2": "256",
+      "nx3": "1"
+    },
+    "time": {
+      "evolution": "dynamic",
+      "integrator": "rk3",
+      "cfl_number": "0.4",
+      "nlim": "-1",
+      "tlim": "45.0",
+      "ndiag": "1000",
+      "start_time": "0"
+    },
+    "hydro": {
+      "eos": "isothermal",
+      "reconstruct": "ppm4",
+      "rsolver": "roe",
+      "iso_sound_speed": "1.0",
+      "viscosity": "1.5e-06",
+      "dfloor": "1.17549e-38",
+      "pfloor": "1.17549e-38",
+      "tfloor": "1.17549e-38",
+      "sfloor": "1.17549e-38",
+      "nscalars": "0",
+      "fofc": "false"
+    },
+    "hydro_srcterms": {
+      "linear_drag": "true",
+      "drag_rate": "0.3333335",
+      "const_accel": "0",
+      "ism_cooling": "0",
+      "rel_cooling": "0",
+      "rad_beam": "0"
+    },
+    "problem": {
+      "d_n": "1.0",
+      "user_hist": "false",
+      "user_srcs": "0",
+      "beta": "1",
+      "d_i": "1"
+    },
+    "turb_driving": {
+      "turb_flag": "2",
+      "driving_type": "0",
+      "tcorr": "0.75",
+      "dt_update": "0.0075",
+      "normalization": "edot",
+      "dedt": "0.03703705",
+      "nlow": "3",
+      "nhigh": "5",
+      "npeak": "4",
+      "spectrum": "parabolic",
+      "mode_sampling": "cartesian",
+      "sparse_mode_count": "0",
+      "min_kx": "-5",
+      "max_kx": "5",
+      "min_ky": "-5",
+      "max_ky": "5",
+      "min_kz": "0",
+      "max_kz": "0",
+      "sol_fraction": "1.0",
+      "rseed": "1618",
+      "expo": "1.66667",
+      "exp_prp": "1.66667",
+      "exp_prl": "0",
+      "sigma_x1": "-1",
+      "sigma_x2": "-1",
+      "sigma_x3": "-1",
+      "center_x1": "0",
+      "center_x2": "0",
+      "center_x3": "0",
+      "localization": "none",
+      "tile_nx": "1",
+      "tile_ny": "1",
+      "tile_nz": "1",
+      "tdriv_start": "0"
+    },
+    "output1": {
+      "file_type": "hst",
+      "dt": "0.0075",
+      "turbulence": "true",
+      "data_format": "%24.16e",
+      "last_time": "-1",
+      "file_number": "0",
+      "ghost_zones": "0",
+      "gid": "-1",
+      "user_hist_only": "0"
+    },
+    "output2": {
+      "file_type": "bin",
+      "variable": "hydro_w",
+      "id": "prim",
+      "dt": "1.0",
+      "ghost_zones": "false",
+      "single_file_per_rank": "false",
+      "last_time": "-1",
+      "file_number": "0",
+      "gid": "-1",
+      "data_format": "%12.5e"
+    },
+    "output3": {
+      "file_type": "rst",
+      "dt": "100.0",
+      "single_file_per_rank": "false",
+      "last_time": "-1",
+      "file_number": "0",
+      "ghost_zones": "0",
+      "gid": "-1",
+      "data_format": "%12.5e"
+    },
+    "mesh_refinement": {
+      "refinement": "none"
+    },
+    "coord": {
+      "special_rel": "0",
+      "general_rel": "0"
+    }
+  },
+  "build": {
+    "created_utc": "2026-09-22T18:27:37.173960+00:00",
+    "source_root": "/autofs/nccs-svm1_home2/dfielding/athenak-tiegan-sgs",
+    "source_commit": "85abcbbef3e117ad6179f8b7b8f99c7a6ef99daf",
+    "source_status": "",
+    "submodules": "08ceff92bcf3a828844480bc1e6137eb74028517 kokkos (post-formating-9968-g08ceff92b)",
+    "build_directory": "/autofs/nccs-svm1_home2/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef",
+    "build_script": "configure_and_build_frontier.sh",
+    "build_jobs": 16,
+    "binary": "/lustre/orion/ast207/proj-shared/dfielding/SGS/bin/athena-history-85abcbbef",
+    "binary_bytes": 47394344,
+    "sha256": "8734ea106b706140090802c707143a603de95c73dce3cd6f149cf558fc852587",
+    "configuration": {
+      "mpi": true,
+      "HIP": true,
+      "GPU": "gfx90a",
+      "CPU": "ZEN3",
+      "real": "float64",
+      "problem": "turb",
+      "unsafe_fp_atomics": true
+    },
+    "history_compile_command": "/opt/cray/pe/craype/2.7.35/bin/CC -DKOKKOS_DEPENDENCE -DUSE_PROF_API=1 -D__HIP_PLATFORM_AMD__=1 -D__HIP_ROCclr__ -I/ccs/home/dfielding/athenak-tiegan-sgs/src -I/ccs/home/dfielding/athenak-tiegan-sgs -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef/kokkos -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef/kokkos/core/src -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/core/src -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/core/src/../../tpls/desul/include -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/core/src/../../tpls/mdspan/include -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef/kokkos/containers/src -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/containers/src -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef/kokkos/algorithms/src -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/algorithms/src -I/ccs/home/dfielding/athenak-tiegan-sgs/build-frontier-sgs-history-85abcbbef/kokkos/simd/src -I/ccs/home/dfielding/athenak-tiegan-sgs/kokkos/simd/src -munsafe-fp-atomics -O3 -DNDEBUG -DNDEBUG -std=c++17 -march=znver3 -mtune=znver3 -fno-gpu-rdc -xhip --rocm-path=/opt/rocm-6.4.2 --offload-arch=gfx90a -x hip -o CMakeFiles/athena.dir/outputs/history.cpp.o -c /ccs/home/dfielding/athenak-tiegan-sgs/src/outputs/history.cpp",
+    "compile_commands_count": 178,
+    "unsafe_atomics_in_all_compile_commands": true,
+    "test_result": "7 focused CPU history cases passed in 0.83s; Serial built_in_pgens GCC14 Python3.11.7",
+    "gpu_runtime_test": "not run; required before suite launch",
+    "old_production_binary_sha256": "a4c28efcd734b92f4b3dbbf7518857db231d2e694d5fe9184b2b56ab6c0e9969",
+    "output_proposal": "/lustre/orion/ast207/proj-shared/dfielding/SGS/analysis/suite_output_plan.md",
+    "draft_input": "/lustre/orion/ast207/proj-shared/dfielding/SGS/inputs/suite_4096_history_draft.athinput",
+    "draft_input_sha256": "8bf525b63ef7251fbeae3d4f6d9821da182b964029f248374adc9aa4351c4361",
+    "suite_submitted": false
+  }
+}

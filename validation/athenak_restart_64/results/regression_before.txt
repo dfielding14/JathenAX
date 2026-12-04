@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_compiled_ou_clock_matches_athenak_at_boundary ______________
+
+    def test_compiled_ou_clock_matches_athenak_at_boundary():
+        """Constant reciprocal multiplication can advance the forcing by one update."""
+        import jax
+        from jathenax.forcing import update_force
+
+        # Use a tiny spatial basis. Only the cycle-start index matters here.
+        with jax.enable_x64():
+            c = jnp.zeros((2810, 1, 2, 2))
+            b = (jnp.ones((1, 1)),) * 4
+
+            @jax.jit
+            def index(elapsed):
+                return update_force(elapsed, -1, jnp.zeros((1, 1, 2)), c, b,
+                                    0.0075, -21.000000425088327)[0]
+
+            for t in (21.014999999999997, 21.015, np.nextafter(21.015, np.inf)):
+>               assert int(index(t - 21.000000425088327)) == int(t / 0.0075)
+E               assert 2802 == 2801
+E                +  where 2802 = int(Array(2802, dtype=int32))
+E                +    where Array(2802, dtype=int32) = <PjitFunction of <function test_compiled_ou_clock_matches_athenak_at_boundary.<locals>.index at 0x...>>((21.014999999999997 - 21.000000425088327))
+E                +  and   2801 = int((21.014999999999997 / 0.0075))
+
+tests/test_restart_2d.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_restart_2d.py::test_compiled_ou_clock_matches_athenak_at_boundary
+1 failed, 1 deselected in 7.10s

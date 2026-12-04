@@ -24,3 +24,22 @@ def test_first_kick_uses_snapshot_time():
                                drag_rate=0.3333335, raw_force=render_force(coeff[2], basis),
                                dedt=driving["dedt"])
     np.testing.assert_allclose(actual, expected, atol=5*np.finfo(actual.dtype).eps)
+
+
+def test_compiled_ou_clock_matches_athenak_at_boundary():
+    """Constant reciprocal multiplication can advance the forcing by one update."""
+    import jax
+    from jathenax.forcing import update_force
+
+    # Use a tiny spatial basis. Only the cycle-start index matters here.
+    with jax.enable_x64():
+        c = jnp.zeros((2810, 1, 2, 2))
+        b = (jnp.ones((1, 1)),) * 4
+
+        @jax.jit
+        def index(elapsed):
+            return update_force(elapsed, -1, jnp.zeros((1, 1, 2)), c, b,
+                                0.0075, -21.000000425088327)[0]
+
+        for t in (21.014999999999997, 21.015, np.nextafter(21.015, np.inf)):
+            assert int(index(t - 21.000000425088327)) == int(t / 0.0075)
